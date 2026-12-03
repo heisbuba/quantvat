@@ -1,10 +1,10 @@
-const CACHE_NAME = 'quantvat-shell-v5.5';
+const CACHE_NAME = 'quantvat-shell-v6.2';
 const STATIC_ASSETS = [
   '/static/icons/icon-192.png',
   '/static/css/shared_tokens.css', 
   '/static/css/base.css',     
+  '/static/css/index.css',
   '/static/css/upload_futures.css',
-  '/static/css/journal.css',
   '/static/css/settings.css',
   '/static/css/home.css',
   '/static/css/deep_diver.css',
@@ -13,7 +13,7 @@ const STATIC_ASSETS = [
   '/static/css/info_pages.css',
   '/static/css/admin.css',
   '/static/css/setup.css',
-  '/static/css/chart_browser.css',
+  '/static/css/screener.css',
   'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap'
 ];
 
@@ -21,9 +21,9 @@ const NEVER_CACHE_PREFIXES = [
   '/api/', '/dashboard', '/settings', '/journal',
   '/reports', '/admin', '/deep-diver', '/setup', '/watchlist',
   '/save-config', '/save-filters', '/reset-filters', '/factory-reset',
-  '/login', '/register', '/reset-password', '/logout',
-  '/run-spot', '/run-advanced', '/progress', '/logs-chunk',
-  '/get-futures-data', '/upload-futures', '/chart-browser'
+  '/login', '/signup', '/reset-password', '/logout',
+  '/screener', '/run-spot', '/run-advanced', '/progress', '/logs-chunk',
+  '/get-futures-data', '/upload-futures'
 ];
 
 // Cache each asset independently so one failure doesn't block the rest
