@@ -1,8 +1,8 @@
 {% extends "base.html" %}
-{% block title %}Reset Password - QuantVAT{% endblock %} 
+{% block title %}Reset password - QuantVAT{% endblock %} 
 {% block description %}You forgot your password right? Enter your email address below. Password reset link will be sent. Kindly check your spam box.
 {% endblock %} 
-{% block og_title %}Reset Password - QuantVAT{% endblock %} 
+{% block og_title %}Reset password - QuantVAT{% endblock %} 
 {% block og_description %}You forgot your password right? Enter your email address below. Password reset link will be sent. Kindly check your spam box.{% endblock %} 
 {% block keywords %}register, secure access, reset password, crypto dashboard, cryptovat, trading tools{% endblock %} 
 {% block content %}
@@ -14,11 +14,8 @@
                 <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
             </svg>
         </span>
-        Reset Password
+        Reset password
     </h1>
-    <div class="card">
-       <p>You forgot your password right? Enter your email address below. Password reset link will be sent. Kindly check your spam box.</p>
-    </div>
     <div class="card">
         {% if error %}
         <div class="error-message">
@@ -43,14 +40,14 @@
         
         <form method="POST">
             <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-            <label>Email Address</label>
+            <label>Email address</label>
             <input type="email" name="email" required placeholder="email@example.com" autocomplete="email">
-            <button type="submit" class="btn btn-green">SEND RESET LINK</button>
+            <button type="submit" class="btn btn-green">Send reset link</button>
         </form>
     </div>
     
     <div style="text-align:center; margin-top:20px; display:flex; justify-content:center; gap:15px;">
-        <a href="{{ url_for('auth.login') }}" class="link" style="float:none;">Back to Login</a>
+        <a href="{{ url_for('auth.login') }}" class="link" style="float:none;">Back to login</a>
     </div>
 </div>
 {% endblock %}

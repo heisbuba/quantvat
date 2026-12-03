@@ -1,8 +1,8 @@
 {% extends "base.html" %}
-{% block title %}Login to Dashboard - QuantVAT{% endblock %} 
-{% block description %}Login to your QuantVAT account to perform crypto cross-market, volume, and data-driven analysis daily for free.{% endblock %} 
-{% block og_title %}Login to Dashboard - QuantVAT{% endblock %} 
-{% block og_description %}Login to your account to perform crypto cross-market, volume, and data-driven analysis daily for free.{% endblock %} 
+{% block title %}Sign in - QuantVAT{% endblock %} 
+{% block description %}Sign in to your QuantVAT account to perform crypto cross-market, volume, and data-driven analysis daily for free.{% endblock %} 
+{% block og_title %}Sign in - QuantVAT{% endblock %} 
+{% block og_description %}Sign in to your QuantVAT account to perform crypto cross-market, volume, and data-driven analysis daily for free.{% endblock %} 
 {% block keywords %}login, secure access, crypto dashboard, cryptovat, trading tools{% endblock %} 
 {% block content %}
 <div class="container">
@@ -13,22 +13,11 @@
                 <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
             </svg>
         </span>
-        Login to Your Account
+        Sign in to QuantVAT
     </h1>
 
-    {% with messages = get_flashed_messages(with_categories=true) %}
-      {% if messages %}
-        {% for category, message in messages %}
-          <div style="padding:15px; margin-bottom:20px; border-radius:8px; font-weight:bold; background:{{ 'rgba(14,203,129,0.15)' if category == 'success' else 'rgba(246,70,93,0.15)' }}; color:{{ '#0ecb81' if category == 'success' else '#f6465d' }}; border:1px solid {{ '#0ecb81' if category == 'success' else '#f6465d' }};">
-              {{ message }}
-          </div>
-        {% endfor %}
-      {% endif %}
-    {% endwith %}
+    {% include 'includes/partials/flash_banner.html' %}
 
-    <div class="card">
-       <p>Login to your account to perform crypto cross-market, volume, and data-driven analysis daily for free.</p>
-    </div>
     <div class="card">
         {% if error %}
         <div class="error-message">
@@ -43,7 +32,7 @@
         
         <form method="POST">
             <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-            <label>Email Address</label>
+            <label>Email address</label>
             <input type="email" name="email" required placeholder="email@example.com" autocomplete="email">
             
             <label style="margin-top:15px; display:block;">Password</label>
@@ -54,13 +43,13 @@
                     <svg class="icon-eye-off" style="display:none;" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>
                 </button>
             </div>
-            <button type="submit" class="btn btn-green">LOGIN TO DASHBOARD</button>
+            <button type="submit" class="btn btn-green">Sign in</button>
         </form>
     </div>
     
     <div style="text-align:center; margin-top:20px; display:flex; justify-content:center; gap:15px;">
-        <a href="{{ url_for('auth.register') }}" class="link" style="float:none;">Create Account</a>
-        <a href="{{ url_for('auth.reset_password') }}" class="link" style="float:none;">Forgot Password?</a>
+        <a href="{{ url_for('auth.signup') }}" class="link" style="float:none;">Create account</a>
+        <a href="{{ url_for('auth.reset_password') }}" class="link" style="float:none;">Forgot password?</a>
     </div>
 </div>
 {% include 'includes/partials/pwa_prompt.html' %}

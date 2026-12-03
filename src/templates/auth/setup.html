@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% block title %}Setup Wizard - QuantVAT{% endblock %} 
+{% block title %}Setup wizard - QuantVAT{% endblock %} 
 {% block extra_css %}
 <link rel="stylesheet" href="{{ url_for('static', filename='css/setup.css') }}">
 {% endblock %}
@@ -48,26 +48,25 @@
     </h1>
     
     <div class="card">
-        <p>Welcome to <b>QuantVAT</b> one-time setup wizard. Configure your API key and VTMR URL to unlock the full potential our tool.</p>
+        <p>Welcome to the setup wizard. Configure your API key and VTMR URL to unlock the full potential of <b>QuantVAT</b>.</p>
         </div>
 
     <form action="{{ url_for('main.save_config') }}" method="POST" id="setupForm">
         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
         <div class="card">
-            <h2 style="color: var(--accent-green);">API Key Setup</h2>
-            
-            <label>CoinGecko Key <a href="https://www.coingecko.com/en/developers/dashboard" target="_blank" class="get-key-link">Get Demo Key ↗</a></label>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                <h2 style="color: var(--accent-green); margin: 0;">CoinGecko Setup</h2>
+                <a href="https://www.coingecko.com/en/developers/dashboard" target="_blank" class="get-key-link">Get Demo Key ↗</a>
+            </div>
             <input type="text" name="cg_key" value="{{ cg }}" placeholder="Paste CG Key here..." autocomplete="off">
-
         </div>
 
         <div class="card">
-            <h2 style="color: var(--accent-green);">CoinAlyze Setup</h2>
-            
-            <label>VTMR URL  </label>
-            
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                <h2 style="color: var(--accent-green); margin: 0;">CoinAlyze Setup</h2>
+                <span style="font-size: 0.85rem; color: var(--text-dim); font-weight: 600;">VTMR URL</span>
+            </div>
             <input type="text" name="vtmr_url" value="{{ vtmr }}" placeholder="https://coinalyze.net/?columns=..." autocomplete="off">
-            
             <div class="setup-guide-box">
                 <strong style="color:var(--text-main); display:block; margin-bottom:10px;">
                     <span style="display: inline-flex; vertical-align: middle; margin-right: 6px;">
@@ -85,7 +84,7 @@
                     </li>
                     <li>Log in to <a href="https://coinalyze.net" target="_blank" style="color: var(--accent-green);text-decoration:underline;">CoinAlyze.net</a>.
                     </li>
-                    <li>Create <strong>Custom Metrics</strong> → Name: <strong>VTMR</strong>.</li>
+                    <li>Create <strong>Custom Metrics</strong> → Name: <strong>VTMR</strong>, paste the VTMR code in <strong>Expression</strong> field and save.</li>
                     <li>Select Columns: <b>Market Cap</b>, <b>Vol 24H</b>, <b>OI Change % 24H</b>, <b>Predicted Funding Rate (OI Weighted), VTMR</b>.</li>
                     <li>Sort the table by <strong>VTMR</strong> (highest first).</li>
                     <li>Copy the <strong>entire browser URL</strong> and paste above.</li>
@@ -95,17 +94,17 @@
 
         <div class="grid-buttons" style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 20px;">
             <button type="submit" class="btn btn-green" style="margin: 0; width: 100%; height: 50px; padding: 0; display: flex; align-items: center; justify-content: center; font-weight: 800;">
-                LAUNCH
+                Launch
             </button>
 
             <a href="{{ url_for('auth.logout') }}" class="btn btn-red" style="margin: 0; width: 100%; height: 50px; padding: 0; box-sizing: border-box; text-decoration: none; display: flex; align-items: center; justify-content: center; font-weight: 800;">
-                QUIT
+                Quit
             </a>
         </div>
     </form>
 </div>
 
-<!-- Auto-save toast -->
+<!-- Auto-save -->
 <div class="save-toast" id="saveToast">
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
         <polyline points="20 6 9 17 4 12"></polyline>
