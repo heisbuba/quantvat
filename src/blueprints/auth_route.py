@@ -2,7 +2,8 @@ import functools
 import requests
 import time
 from collections import defaultdict
-from flask import Blueprint, render_template, request, redirect, url_for, session, flash, jsonify
+from urllib.parse import urlparse
+from flask import Blueprint, Response, render_template, request, redirect, url_for, session, flash, jsonify
 
 from ..config import FIREBASE_WEB_API_KEY
 
@@ -47,6 +48,9 @@ def login_required(f):
             )
             if wants_json:
                 return jsonify({"error": "Session expired. Please log in again."}), 401
+            if request.headers.get('HX-Request') == 'true':
+                current_path = urlparse(request.headers.get('HX-Current-URL', '')).path
+                return Response(status=401, headers={'HX-Redirect': url_for('auth.login', next=current_path)})
             # Capture the full path the user was trying to access
             return redirect(url_for('auth.login', next=request.full_path))
         return f(*args, **kwargs)
@@ -60,7 +64,7 @@ def login():
 
     if request.method == "POST":
         if is_rate_limited(request.remote_addr):
-            return render_template("auth/register.html", mode="register", error="Too many attempts. Please wait 5 minutes.")
+            return render_template("auth/login.html", mode="login", error="Too many attempts. Please wait 5 minutes.")
         email = request.form.get("email")
         password = request.form.get("password")
         
@@ -76,8 +80,6 @@ def login():
                 # Activate the 30-day persistent session
                 session.permanent = True
                 session['user_id'] = resp.json()['localId']
-                from .journal_route import warm_journal_for_user
-                warm_journal_for_user(session['user_id'])
 
                 # Retrieve the 'next' destination from the URL parameters
                 next_page = request.args.get('next')
@@ -99,14 +101,14 @@ def login():
     
     return render_template("auth/login.html", mode="login")
 
-@auth_bp.route("/register", methods=["GET", "POST"])
-def register():
+@auth_bp.route("/signup", methods=["GET", "POST"])
+def signup():
     if 'user_id' in session:
         return redirect(url_for('main.home'))
 
     if request.method == "POST":
         if is_rate_limited(request.remote_addr):
-            return render_template("auth/register.html", mode="register", error="Too many attempts. Please wait 5 minutes.")
+            return render_template("auth/signup.html", mode="signup", error="Too many attempts. Please wait 5 minutes.")
         email = request.form.get("email")
         password = request.form.get("password")
         
@@ -115,7 +117,7 @@ def register():
             try:
                 resp = requests.post(url, json={"email": email, "password": password, "returnSecureToken": True}, timeout=10)
             except requests.exceptions.RequestException:
-                return render_template("auth/register.html", mode="register", error="Registration service is unavailable. Please try again.")
+                return render_template("auth/signup.html", mode="signup", error="Registration service is unavailable. Please try again.")
             if resp.status_code == 200:
                 session.permanent = True
                 session['user_id'] = resp.json()['localId']
@@ -123,17 +125,17 @@ def register():
                 return redirect(url_for('main.setup'))
             else:
                 error_msg = resp.json().get('error', {}).get('message', 'Registration failed')
-                return render_template("auth/register.html", mode="register", error=error_msg)
+                return render_template("auth/signup.html", mode="signup", error=error_msg)
         else:
-            return render_template("auth/register.html", mode="register", error="Registration system not configured")
+            return render_template("auth/signup.html", mode="signup", error="Registration system not configured")
     
-    return render_template("auth/register.html", mode="register")
+    return render_template("auth/signup.html", mode="signup")
 
 @auth_bp.route("/reset-password", methods=["GET", "POST"])
 def reset_password():
     if request.method == "POST":
         if is_rate_limited(request.remote_addr):
-            return render_template("auth/register.html", mode="register", error="Too many attempts. Please wait 5 minutes.")
+            return render_template("auth/reset.html", mode="reset", error="Too many attempts. Please wait 5 minutes.")
         email = request.form.get("email")
         if not email:
             return render_template("auth/reset.html", mode="reset", error="Please enter your email.")

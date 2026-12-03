@@ -8,9 +8,11 @@ from firebase_admin import auth as firebase_auth
 
 from ..config import get_user_keys, update_user_keys, is_user_setup_complete, db, get_global_stats, increment_global_stat, increment_global_stat_count, firestore, get_recent_errors, clear_error_logs, invalidate_user_cache
 from ..state import USER_PROGRESS, get_user_temp_dir, TEMP_DIR
+from ..services.screener_engine import DEFAULT_PAGES, MAX_PAGES
+from ..services.screener_store import STORE
+from .screener_route import load_store_data, preset_rows
+from ..catalogs.asset_classes import ASSET_CLASS_KEYS, ASSET_CLASS_META, excluded_classes
 from .auth_route import login_required
-from ..services.journal_engine import JournalEngine
-from ..services.chart_browser_engine import ChartBrowserEngine, TOKEN_FIELD as CB_TOKEN_FIELD, LAST_FOLDER_FIELD as CB_LAST_FOLDER_FIELD
 
 main_bp = Blueprint('main', __name__)
 
@@ -85,16 +87,25 @@ def settings():
     uid = session['user_id']
     current_keys = get_user_keys(uid)
     drive_linked = "google_refresh_token" in current_keys
-    # The Chart Browser has its own, separate Google connection (read-only).
-    browser_linked = bool(current_keys.get(CB_TOKEN_FIELD))
-    browser_last_folder = (current_keys.get(CB_LAST_FOLDER_FIELD) or {}).get("name", "")
+    excluded = excluded_classes(current_keys)
+    store_data, store_unavailable = load_store_data(uid)
+    defaults = store_data["defaults"]
     return render_template("dashboard/settings.html",
         cg=current_keys.get("COINGECKO_API_KEY", ""),
         vtmr=current_keys.get("COINALYZE_VTMR_URL", ""),
         drive_linked=drive_linked,
-        browser_linked=browser_linked,
-        browser_last_folder=browser_last_folder,
-        user_settings=current_keys
+        user_settings=current_keys,
+        asset_classes=[
+            {"key": key, **ASSET_CLASS_META[key], "excluded": key in excluded}
+            for key in ASSET_CLASS_KEYS
+        ],
+        screener={
+            "pages": defaults.get("pages", DEFAULT_PAGES),
+            "max_pages": MAX_PAGES,
+            "presets": preset_rows(store_data["presets"]),
+            "has_defaults": "filters" in defaults,
+            "unavailable": store_unavailable,
+        }
     )
 
 @main_bp.route("/save-config", methods=["POST"])
@@ -138,6 +149,18 @@ def save_config():
     flash("Progress saved! Please enter the remaining keys to continue.", "success")
     return redirect(url_for('main.setup'))
 
+@main_bp.route("/save-asset-filters", methods=["POST"])
+@login_required
+def save_asset_filters():
+    uid = session['user_id']
+    checked = set(request.form.getlist("exclude"))
+    filters = {key: key in checked for key in ASSET_CLASS_KEYS}
+    if update_user_keys(uid, {"asset_filters": filters}):
+        flash("Asset class filters updated.", "success")
+    else:
+        flash("System Error: Could not save asset class filters.", "error")
+    return redirect(url_for('main.settings'))
+
 @main_bp.route("/factory-reset", methods=["POST"])
 @login_required
 def factory_reset():
@@ -168,9 +191,9 @@ def delete_account():
         print(f"Delete Account Firestore Error: {e}")
 
     try:
-        ChartBrowserEngine.purge_cache(uid)   # cached Drive images live in /tmp until removed
+        STORE.delete_all(uid)
     except Exception as e:
-        print(f"Delete Account Image Cache Error: {e}")
+        print(f"Delete Account Screener Data Error: {e}")
 
     session.clear()
     flash("Your account has been permanently deleted.", "success")
@@ -397,7 +420,7 @@ def sitemap():
     public_endpoints = [
         ('main.index', '1.0', 'daily'),
         ('auth.login', '0.8', 'monthly'),
-        ('auth.register', '0.8', 'monthly'),
+        ('auth.signup', '0.8', 'monthly'),
         ('main.help_page', '0.7', 'weekly'),
         ('main.privacy_policy', '0.7', 'weekly')
     ]
@@ -431,18 +454,3 @@ def robots():
 @main_bp.route('/googlea10aea7d2db78dd5.html')
 def google_verify():
     return send_from_directory('static', 'googlea10aea7d2db78dd5.html')
-
-@main_bp.route('/watchlist')
-@login_required
-def watchlist_page():
-    uid = session.get('user_id')
-    user_data = get_user_keys(uid)
-    if not isinstance(user_data, dict):
-        user_data = {}
-    watchlist = user_data.get('watchlist', [])
-    try:
-        watchlist = sorted(watchlist, key=lambda x: x.get('added_at', ""), reverse=True)
-    except Exception as e:
-        print(f"Sort Error: {e}")
-        watchlist = []
-    return render_template('reports/watchlist.html', watchlist=watchlist)

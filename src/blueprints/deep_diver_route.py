@@ -9,6 +9,7 @@ from flask import (
 from ..config import get_user_keys, is_user_setup_complete
 from ..services.deep_diver_engine import calculate_deep_dive, get_mean_reversion_async
 from .auth_route import login_required
+from .screener_route import load_store_data
 
 deep_diver_bp = Blueprint('deep_diver', __name__)
 
@@ -112,4 +113,14 @@ def get_dive_data(coin_id):
     # Watchlist save & retrieve
     watchlist = user_keys.get('watchlist', [])
     data['is_watched'] = any(item.get('coin_id') == coin_id for item in watchlist)
+    # Saved note and tags (same store as the screener); never blocks the dive
+    try:
+        store_data, store_error = load_store_data(uid)
+    except Exception as e:
+        print(f"[DIVE NOTES ERROR] {e}")
+        store_data, store_error = {"notes": {}, "setups": {}, "setup_tags": []}, True
+    data['note'] = store_data["notes"].get(coin_id, "")
+    data['tags'] = store_data["setups"].get(coin_id, [])
+    data['setup_tags'] = store_data["setup_tags"]
+    data['store_error'] = store_error
     return jsonify(data)
