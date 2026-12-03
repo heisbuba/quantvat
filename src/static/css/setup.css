@@ -1,6 +1,6 @@
   /* --- SETUP GUIDE BOX --- */
 .setup-guide-box {
-    background: rgba(255, 255, 255, 0.05);
+    background: rgba(var(--tint-rgb), 0.05);
     border: 1px solid var(--border);
     border-radius: 8px;
     padding: 15px;
@@ -9,7 +9,7 @@
 }
   /* Placeholder */
  input::placeholder { 
-   color: #64748b; 
+   color: var(--slate-500); 
    opacity: 1; 
    font-style: italic; 
  }

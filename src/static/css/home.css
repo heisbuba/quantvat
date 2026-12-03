@@ -41,13 +41,13 @@
 
     /* --- Terminal Console --- */
     .terminal {
-        background: #000;
+        background: var(--black);
         padding: 15px;
         border-radius: 12px;
         border: 1px solid var(--border);
         font-family: 'JetBrains Mono', monospace;
         font-size: 0.75rem;
-        color: #cbd5e1;
+        color: var(--slate-300);
         height: 200px;
         overflow-y: auto;
         margin-top: 20px;
@@ -57,15 +57,15 @@
         margin-bottom: 4px;
     }
     .log-line.highlight {
-        color: #fff;
+        color: var(--text-main);
         border-left: 2px solid var(--accent-green);
         padding-left: 5px;
     }
     .log-line.error {
-        color: #f6465d;
+        color: var(--market-down);
     }
     .log-line.warn {
-        color: #f59e0b;
+        color: var(--accent-orange);
     }
 
     /* --- Progress Tracking --- */
@@ -78,7 +78,7 @@
 
     .progress-bar {
         height: 4px;
-        background: #2b3139;
+        background: var(--border);
         border-radius: 2px;
         margin-top: 5px;
         overflow: hidden;
@@ -128,7 +128,7 @@
 
     .nav-item:hover {
         border-color: var(--accent-green);
-        background: rgba(16, 185, 129, 0.05);
+        background: rgba(var(--green-rgb), 0.05);
     }
 
     .modal-overlay {
@@ -138,7 +138,7 @@
         left: 0;
         right: 0;
         bottom: 0;
-        background: rgba(0, 0, 0, 0.85);
+        background: rgba(var(--black-rgb), 0.85);
         z-index: 1000;
         justify-content: center;
         align-items: center;
@@ -150,10 +150,10 @@
     }
 
     .modal-content {
-        background: #151a1e;
+        background: var(--bg-dark);
         border: 1px solid var(--border);
         border-radius: 16px;
-        padding: 24px;
+        padding: 16px;
         max-width: 480px;
         width: 100%;
         max-height: 85vh;
@@ -184,7 +184,7 @@
         margin: 0 0 20px 0;
         font-size: 1rem;
         font-weight: 800;
-        color: #fff;
+        color: var(--text-main);
         text-align: center;
         text-transform: uppercase;
     }
@@ -192,7 +192,7 @@
     .filter-grid {
         display: grid;
         grid-template-columns: repeat(2, 1fr);
-        gap: 16px 12px;
+        gap: 8px 10px;
         margin-bottom: 20px;
     }
 
@@ -205,17 +205,17 @@
         display: block;
         font-size: 0.75rem;
         color: var(--text-dim);
-        margin-bottom: 6px;
+        margin-bottom: 2px;
         font-weight: 600;
     }
 
     .filter-field input {
         width: 100%;
         box-sizing: border-box;
-        background: #0b0e11;
+        background: var(--bg-darker);
         border: 1px solid var(--border);
-        color: #fff;
-        padding: 8px 10px;
+        color: var(--text-main);
+        padding: 2px 8px;
         border-radius: 8px;
         font-size: 0.875rem;
         outline: none;
@@ -229,7 +229,7 @@
         margin-top: 10px;
         position: sticky;
         bottom: -24px;
-        background: #151a1e;
+        background: var(--bg-dark);
         padding-bottom: 4px;
     }
 
@@ -246,12 +246,12 @@
 
     .btn-save {
         background: var(--accent-green);
-        color: #000;
+        color: var(--text-on-accent);
         border: none;
     }
 
     .btn-reset {
-        background: rgba(239, 68, 68, 0.1);
+        background: rgba(var(--red-rgb), 0.1);
         border: 1px solid var(--accent-red) !important;
         color: var(--accent-red);
     }

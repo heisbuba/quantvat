@@ -28,13 +28,13 @@
         font-size: 0.95rem;
     }
     .flash-msg.success {
-        background: rgba(16, 185, 129, 0.15);
-        color: #d1fae5;
+        background: rgba(var(--green-rgb), 0.15);
+        color: var(--alert-success-text);
         border: 1px solid var(--accent-green);
     }
     .flash-msg.error {
-        background: rgba(239, 68, 68, 0.15);
-        color: #fee2e2;
+        background: rgba(var(--red-rgb), 0.15);
+        color: var(--alert-danger-text);
         border: 1px solid var(--accent-red);
     }
 
@@ -50,7 +50,7 @@
         align-items: center; 
         transition: all 0.2s ease; 
         position: relative; 
-        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        box-shadow: 0 4px 15px rgba(var(--black-rgb), 0.1);
     }
   
     .file-item:has(.menu-checkbox:checked) {
@@ -65,7 +65,7 @@
     .filename { 
         font-family: 'JetBrains Mono', monospace; 
         font-size: 0.9rem; 
-        color: #eaecef; 
+        color: var(--text-soft); 
         word-break: break-all; 
         margin-right: 15px; 
         flex: 1; 
@@ -81,7 +81,7 @@
 
     .btn-main {
         background: var(--accent-green);
-        color: #000; 
+        color: var(--text-on-accent); 
         padding: 8px 16px;
         border-radius: 6px 0 0 6px; 
         font-size: 0.85rem;
@@ -93,8 +93,8 @@
     }
 
     .btn-main:hover {
-        background: #059669; 
-        border-color: #059669;
+        background: var(--accent-green-deep); 
+        border-color: var(--accent-green-deep);
     }
 
     .btn-main.disabled {
@@ -105,11 +105,11 @@
 
     .btn-arrow {
         background: var(--accent-green);
-        color: #000;
+        color: var(--text-on-accent);
         padding: 8px 10px;
         border-radius: 0 6px 6px 0;
         border: 1px solid var(--accent-green);
-        border-left: 1px solid rgba(0,0,0,0.2);
+        border-left: 1px solid rgba(var(--black-rgb), 0.2);
         cursor: pointer;
         font-size: 0.75rem;
         transition: background 0.2s;
@@ -117,7 +117,7 @@
     }
 
     .btn-arrow:hover, .btn-arrow:focus {
-        background: #059669;
+        background: var(--accent-green-deep);
     }
 
     /* --- DROPDOWN MENU --- */
@@ -126,10 +126,10 @@
         top: 100%;
         right: 0;
         margin-top: 4px;
-        background: #1e2329;
-        border: 1px solid #2b3139;
+        background: var(--bg-dropdown);
+        border: 1px solid var(--border);
         border-radius: 6px;
-        box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+        box-shadow: 0 4px 12px rgba(var(--black-rgb), 0.5);
         min-width: 160px;
         z-index: 100;
         opacity: 0;
@@ -146,7 +146,7 @@
   
     .dropdown-item {
         padding: 10px 14px;
-        color: #eaecef;
+        color: var(--text-soft);
         text-decoration: none;
         font-size: 0.85rem;
         transition: background 0.2s;
@@ -158,17 +158,17 @@
     }
 
     .dropdown-item:hover {
-        background: rgba(16, 185, 129, 0.1);
+        background: rgba(var(--green-rgb), 0.1);
         color: var(--accent-green);
     }
 
     .dropdown-item.delete-item {
-        color: #ff4d4d;
+        color: var(--red-alert-alt);
     }
 
     .dropdown-item.delete-item:hover {
-        background: rgba(255, 77, 77, 0.1);
-        color: #ff4d4d;
+        background: rgba(var(--red-alert-alt-rgb), 0.1);
+        color: var(--red-alert-alt);
     }
   
     .icon-dl { 
@@ -177,7 +177,7 @@
     }
 
     .icon-delete { 
-        color: #ef4444; 
+        color: var(--accent-red); 
         flex-shrink: 0;
     }
 

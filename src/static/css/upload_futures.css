@@ -7,12 +7,12 @@
 }
 
 .futures-card {
-    background: var(--bg-card, #1e252a);
-    border: 1px solid var(--border, #2b3139);
+    background: var(--bg-card);
+    border: 1px solid var(--border);
     padding: 35px;           
     border-radius: 12px;
     text-align: center;
-    box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    box-shadow: 0 4px 20px rgba(var(--black-rgb), 0.2);
 }
 
 /* Mobile Adjustment */
@@ -29,7 +29,7 @@
 
 /* --- TYPOGRAPHY --- */
 h1 {
-    color: var(--accent-green, #10b981);
+    color: var(--accent-green);
     font-size: 1.6rem;
     font-weight: 800;
     margin-bottom: 25px;
@@ -41,8 +41,8 @@ h1 {
 
 /* --- BUTTON STYLES --- */
 .btnf {
-    background: var(--accent-green, #10b981);
-    color: #000; 
+    background: var(--accent-green);
+    color: var(--text-on-accent); 
     padding: 15px 30px;
     border-radius: 8px;
     text-decoration: none;
@@ -54,14 +54,14 @@ h1 {
 }
 
 .btnf:hover {
-    background: #059669; 
+    background: var(--accent-green-deep); 
     transform: translateY(-2px);
-    box-shadow: 0 4px 15px rgba(16, 185, 129, 0.25);
+    box-shadow: 0 4px 15px rgba(var(--green-rgb), 0.25);
 }
 
 .btn-upload {
-    background: var(--accent-green, #10b981);
-    color: #000; 
+    background: var(--accent-green);
+    color: var(--text-on-accent); 
     width: 100%;
     padding: 15px;
     border-radius: 8px;
@@ -76,15 +76,15 @@ h1 {
 }
 
 .btn-upload:hover {
-    background: #059669;
+    background: var(--accent-green-deep);
     transform: translateY(-2px);
-    box-shadow: 0 5px 15px rgba(16, 185, 129, 0.3);
+    box-shadow: 0 5px 15px rgba(var(--green-rgb), 0.3);
 }
 
 /* --- UI ELEMENTS --- */
 .setup-guide-box {
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid var(--border, #2b3139);
+    background: rgba(var(--tint-rgb), 0.03);
+    border: 1px solid var(--border);
     border-radius: 8px;
     padding: 20px;
     margin-bottom: 30px;
@@ -94,7 +94,7 @@ h1 {
 /* --- THEN DIVIDER --- */
 .then-divider {
     height: 1px; 
-    background: var(--border, #2b3139); 
+    background: var(--border); 
     margin: 40px 0; 
     position: relative;
     width: 100%;
@@ -105,9 +105,9 @@ h1 {
     top: -10px; 
     left: 50%; 
     transform: translateX(-50%); 
-    background: var(--bg-card, #1e252a); 
+    background: var(--bg-card); 
     padding: 0 15px; 
-    color: var(--text-dim, #848e9c); 
+    color: var(--text-dim); 
     font-weight: 800;
     font-size: 0.75rem;
     letter-spacing: 1.5px;
@@ -116,11 +116,11 @@ h1 {
 
 /* --- INPUTS & PROGRESS --- */
 input[type="file"] {
-    background: var(--bg-main, #151a1e);
-    color: var(--text-dim, #848e9c);
+    background: var(--bg-dark);
+    color: var(--text-dim);
     padding: 15px;
     border-radius: 8px;
-    border: 1px dashed var(--border, #2b3139);
+    border: 1px dashed var(--border);
     width: 100%;
     margin-top: 15px;
     box-sizing: border-box; 

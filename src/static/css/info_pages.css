@@ -1,12 +1,12 @@
     /* Typography */
     .card p {
-        color: #94a3b8;
+        color: var(--text-secondary);
         line-height: 1.6;
         font-size: 0.95rem;
         margin-bottom: 15px;
     }
     .card strong {
-        color: #f1f5f9;
+        color: var(--text-strong);
         font-weight: 700;
     }
 
@@ -26,7 +26,7 @@
     .guide-list {
         padding-left: 20px;
         margin: 0;
-        color: #94a3b8;
+        color: var(--text-secondary);
     }
     .guide-list li {
         margin-bottom: 12px;
@@ -41,9 +41,9 @@
         gap: 10px;
         width: 100%;
         padding: 14px;
-        background: rgba(59, 130, 246, 0.08);
-        border: 1px solid rgba(59, 130, 246, 0.2);
-        color: #e2e8f0;
+        background: rgba(var(--blue-rgb), 0.08);
+        border: 1px solid rgba(var(--blue-rgb), 0.2);
+        color: var(--text-body);
         font-weight: 500;
         border-radius: 8px;
         transition: all 0.2s ease;
@@ -53,9 +53,9 @@
         text-decoration: none;
     }
     .btn-resource:hover {
-        background: rgba(59, 130, 246, 0.15);
-        border-color: #3b82f6;
-        color: #ffffff;
+        background: rgba(var(--blue-rgb), 0.15);
+        border-color: var(--accent-blue);
+        color: var(--text-main);
         transform: translateY(-2px);
     }
 
@@ -73,7 +73,7 @@
     /* Follow heading */
     .follow-label {
         font-size: 1rem;
-        color: #94a3b8;
+        color: var(--text-secondary);
         margin: 25px 0 15px;
         font-weight: 500;
     }
