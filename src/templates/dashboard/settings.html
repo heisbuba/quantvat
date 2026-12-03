@@ -60,96 +60,78 @@
             <label class="mt-10-block">VTMR URL</label>
             <input type="text" name="vtmr_url" value="{{ vtmr }}" required>
 
-            <button type="submit" class="btn btn-green mt-15">UPDATE SETTINGS</button>
+            <button type="submit" class="btn btn-green mt-15">Save API configuration</button>
         </div>
     </form>
 
     <div class="card">
         <div class="card-head">
-            <h2>Trading Journal</h2>
+            <h2>Asset Exclusion Classes</h2>
         </div>
         <p class="card-desc">
-            Manage Google Drive connection and configure AI auditing.
+            Select which token types to exclude in spot analysis and the screener results.
         </p>
-        <div class="card-section">
-            {% if drive_linked %}
-                <div class="conn-row">
-                    <div class="conn-meta">Drive Sync</div>
-                    <form action="{{ url_for('journal.google_disconnect') }}" method="POST" class="form-plain">
-                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-                        <button type="submit" class="btn-sm btn-sm-red">DISCONNECT</button>
-                    </form>
-                </div>
-            {% else %}
-                <a href="{{ url_for('journal.google_login') }}" class="btn btn-green btn-block">
-                    CONNECT G-DRIVE
-                </a>
-            {% endif %}
-        </div>
-
-        {% if drive_linked %}
-            <div class="card-section">
-                <label class="card-label">AI AUDITOR CONFIG</label>
-                <p class="section-note">
-                    Provide your <strong>Google Gemini Flash API key</strong> to enable deep, blunt, and honest analysis of your synced trading journal.
-                </p>
-                <form action="{{ url_for('auditor.save_ai_key') }}" method="POST">
-                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-                    <input type="hidden" name="source" value="settings">
-                    
-                    <div class="label-row">
-                        <label class="label-compact">
-                            Gemini API Key
-                        </label>
-                        <a href="https://aistudio.google.com/" target="_blank" class="get-key-link">
-                            Get Key 
-                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-inline-link"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
-                        </a>
-                    </div>
-                    
-                    <div class="input-with-toggle">
-                        <input type="password" id="geminiKeyInput" name="api_key" 
-                               value="{{ user_settings.gemini_key if user_settings and user_settings.gemini_key else '' }}" 
-                               placeholder="Optional: Paste key here...">
-                        <button type="button" class="toggle-visibility-btn" onclick="toggleFieldVisibility('geminiKeyInput', this)" title="Toggle Visibility">
-                            <svg class="icon-eye" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
-                            <svg class="icon-eye-off" style="display:none;" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>
-                        </button>
-                    </div>
-                    <button type="submit" class="btn btn-green mt-15">UPDATE KEY</button>
-                </form>
+        <form action="{{ url_for('main.save_asset_filters') }}" method="POST">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <div class="card-section asset-class-list">
+                {% for ac in asset_classes %}
+                <label class="asset-class-row">
+                    <input type="checkbox" name="exclude" value="{{ ac.key }}" {% if ac.excluded %}checked{% endif %}>
+                    <span class="asset-class-text">
+                        <strong>{{ ac.label }}</strong>
+                        <small>{{ ac.description }}</small>
+                    </span>
+                </label>
+                {% endfor %}
             </div>
-        {% else %}
-            <div class="card-section">
-                <p class="card-notice">
-                    <em>Connect Google Drive to configure your AI Auditor settings.</em>
-                </p>
-            </div>
-        {% endif %}
+            <button type="submit" class="btn btn-green mt-15">Save Exclusions</button>
+        </form>
     </div>
 
     <div class="card">
         <div class="card-head">
-            <h2>Chart Browser</h2>
+            <h2>Screener</h2>
         </div>
         <p class="card-desc">
-            Do a deep dive by browsing chart snaps from your Google Drive.
+            How many CoinGecko pages the screener loads (250 tokens each), your saved filter defaults and presets.
         </p>
+        {% if screener.unavailable %}
+        <p class="section-note">Saved screener data could not be loaded right now.</p>
+        {% endif %}
+        <form action="{{ url_for('screener_data.settings_pages') }}" method="POST" class="screener-pages">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <label for="screenerPages">Pages to load</label>
+            <input type="number" id="screenerPages" name="pages" min="1" max="{{ screener.max_pages }}" value="{{ screener.pages }}" inputmode="numeric">
+            <button type="submit" class="btn btn-green">Save</button>
+        </form>
+        
         <div class="card-section">
-            {% if browser_linked %}
-                <div class="conn-row">
-                    <div class="conn-meta">
-                        Folder Access
-                    </div>
-                    <form action="{{ url_for('chart_browser.disconnect') }}" method="POST" class="form-plain" onsubmit="clearChartBrowserLocalCache()">
-                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-                        <button type="submit" class="btn-sm btn-sm-red">DISCONNECT</button>
-                    </form>
-                </div>
+            <form action="{{ url_for('screener_data.settings_clear_defaults') }}" method="POST">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button type="submit" class="btn btn-red" {% if not screener.has_defaults %}disabled{% endif %}>Clear Saved Defauls</button>
+            </form>
+        </div>
+
+        <div class="card-section">
+            <h3 class="sub-head">Presets</h3>
+            {% if screener.presets %}
+            {% for p in screener.presets %}
+            <div class="preset-item">
+                <form action="{{ url_for('screener_data.settings_rename_preset') }}" method="POST" class="preset-rename">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <input type="hidden" name="preset_id" value="{{ p.id }}">
+                    <input type="text" name="name" value="{{ p.name }}" maxlength="40" aria-label="Preset name">
+                    <button type="submit" class="btn btn-green">Rename</button>
+                </form>
+                <form action="{{ url_for('screener_data.settings_delete_preset') }}" method="POST" onsubmit="return confirm('Delete this preset?')">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <input type="hidden" name="preset_id" value="{{ p.id }}">
+                    <button type="submit" class="btn btn-red">Delete</button>
+                </form>
+            </div>
+            {% endfor %}
             {% else %}
-                <a href="{{ url_for('chart_browser.connect') }}" class="btn btn-green btn-block">
-                    CONNECT G-DRIVE
-                </a>
+            <p class="section-note">No presets yet. Save one from the screener's filter panel.</p>
             {% endif %}
         </div>
     </div>
@@ -165,8 +147,8 @@
         </h2>
         <p class="danger-desc">Reset app configuration or permanently delete your account.</p>
         <div class="danger-actions">
-            <button type="button" class="btn btn-red" onclick="openModal('resetModal')">FACTORY RESET</button>
-            <button type="button" class="btn btn-red" onclick="openModal('deleteAccountModal')">DELETE ACCOUNT</button>
+            <button type="button" class="btn btn-red" onclick="openModal('resetModal')">Factory Reset</button>
+            <button type="button" class="btn btn-red" onclick="openModal('deleteAccountModal')">Delete Account</button>
         </div>
     </div>
 </div>
@@ -183,10 +165,10 @@
             This action cannot be undone. All your saved API keys configuration and AI Auditor memory will be permanently deleted.
         </div>
         <div class="modal-actions">
-            <button class="btn-cancel" onclick="closeModal('resetModal')">CANCEL</button>
+            <button class="btn-cancel" onclick="closeModal('resetModal')">Cancel</button>
             <form action="{{ url_for('main.factory_reset') }}" method="POST" class="modal-form">
                 <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-                <button type="submit" class="btn-delete modal-btn-delete">YES, RESET IT</button>
+                <button type="submit" class="btn-delete modal-btn-delete">Yes, reset it</button>
             </form>
         </div>
     </div>
@@ -214,7 +196,7 @@
         >
 
         <div class="modal-actions">
-            <button class="btn-cancel" onclick="closeModal('deleteAccountModal')">CANCEL</button>
+            <button class="btn-cancel" onclick="closeModal('deleteAccountModal')">Cancel</button>
             <form action="{{ url_for('main.delete_account') }}" method="POST" class="modal-form">
                 <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                 <button 
@@ -223,7 +205,7 @@
                     class="btn-delete btn-delete-disabled" 
                     disabled
                 >
-                    DELETE MY ACCOUNT
+                    Delete my account
                 </button>
             </form>
         </div>
@@ -231,14 +213,6 @@
 </div>
 
 <script>
-    function clearChartBrowserLocalCache() {
-        try {
-            Object.keys(sessionStorage)
-                .filter(function (k) { return k.indexOf('cb:') === 0; })
-                .forEach(function (k) { sessionStorage.removeItem(k); });
-        } catch (e) {}
-    }
-
     function openModal(modalId) {
         document.getElementById(modalId).style.display = 'flex';    
 
