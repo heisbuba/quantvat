@@ -9,7 +9,7 @@ import aiohttp
 from typing import Any
 
 from src.state import get_user_temp_dir, update_progress, set_pending_file
-from src.catalogs.stablecoins import is_stablecoin
+from src.catalogs.asset_classes import excluded_classes, excluded_symbols, is_excluded
 from src.services.utils import short_num, now_str, safe_float, safe_int_clamped, parse_mc_or_default, COINGECKO_STEALTH_HEADERS
 
 # "Pages to Scan" bounds - keep in sync with the min/max on the home.html input
@@ -21,6 +21,7 @@ REQUEST_TIMEOUT = aiohttp.ClientTimeout(connect=5, total=20)
 
 # Analysis Report Source 
 SPOT_REPORT_TEMPLATE = Path(__file__).resolve().parents[1] / "templates" / "reports" / "spot_report.html"
+SHARED_TOKENS_CSS = Path(__file__).resolve().parents[1] / "static" / "css" / "shared_tokens.css"
 
 
 def spot_volume_tracker(user_keys: dict[str, Any], user_id: str | int) -> None:
@@ -43,6 +44,7 @@ def spot_volume_tracker(user_keys: dict[str, Any], user_id: str | int) -> None:
     SCAN_PAGES = safe_int_clamped(settings.get('scan_pages'), SCAN_PAGES_DEFAULT, SCAN_PAGES_MIN, SCAN_PAGES_MAX)
     LC_THRESHOLD = 1_000_000_000
     FETCH_THRESHOLD = min(MIN_VTMR, MIN_LC_VTMR)
+    EXCLUDED = excluded_symbols(excluded_classes(user_keys))
 
     def fmt_pct(val: float | None) -> str:
         if val is None:
@@ -105,6 +107,7 @@ def spot_volume_tracker(user_keys: dict[str, Any], user_id: str | int) -> None:
             large_cap_count=large_cap_count,
             max_flip=f"{max_flip:.1f}",
             table_rows=table_rows,
+            tokens_css=SHARED_TOKENS_CSS.read_text(encoding="utf-8"),
         )
 
         with open(html_file, "w", encoding="utf-8") as f:
@@ -147,7 +150,7 @@ def spot_volume_tracker(user_keys: dict[str, Any], user_id: str | int) -> None:
         for _, page_data in results:
             for t in page_data:
                 symbol = (t.get("symbol") or "").upper()
-                if is_stablecoin(symbol):
+                if is_excluded(symbol, EXCLUDED):
                     continue
                 vol = safe_float(t.get("total_volume"), 0.0)
                 mc = safe_float(t.get("market_cap"), 0.0)

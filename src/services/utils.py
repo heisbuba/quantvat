@@ -11,7 +11,7 @@ from ..state import get_user_temp_dir
 
 # --- Shared Utilities ---
 
-def create_session(retries: int = 3, backoff_factor: float = 0.5, status_forcelist=(429, 500, 502, 503, 504)) -> requests.Session:
+def create_session(retries: int = 3, backoff_factor: float = 0.5, status_forcelist=(429, 500, 502, 503, 504), pool_maxsize: int = 10) -> requests.Session:
     # Initialize requests session with exponential backoff and retry logic
     session = requests.Session()
     retry = Retry(
@@ -20,7 +20,7 @@ def create_session(retries: int = 3, backoff_factor: float = 0.5, status_forceli
         status_forcelist=status_forcelist,
         allowed_methods=frozenset(["GET", "POST", "PUT", "DELETE", "HEAD", "OPTIONS"])
     )
-    adapter = HTTPAdapter(max_retries=retry)
+    adapter = HTTPAdapter(max_retries=retry, pool_maxsize=pool_maxsize)
     session.mount("https://", adapter)
     session.mount("http://", adapter)
     return session
