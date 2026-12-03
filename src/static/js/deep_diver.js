@@ -81,6 +81,7 @@ async function dive(id, symbol) {
         if (res.ok && d && d.status === 'success') {
             currentCoinData = { id: id, ...d };
             updateWatchlistUI(d.is_watched);
+            if (window.DDNotes) window.DDNotes.load(d, id);
 
             // TOKEN DETAILS
             document.getElementById('v-price').innerText = d.vitals.price;
