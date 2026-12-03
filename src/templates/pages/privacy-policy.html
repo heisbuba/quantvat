@@ -4,7 +4,7 @@
 {% block description %}Privacy Policy for the Quantitative Crypto Volume Analysis Tool (QuantVAT).{% endblock %}
 {% block og_title %}Privacy Policy - QuantVAT{% endblock %}
 {% block og_description %}Privacy Policy for the Quantitative Crypto Volume Analysis Tool (QuantVAT).{% endblock %}
-{% block keywords %}privacy policy, quantvat, data ownership, google oauth, google drive{% endblock %}
+{% block keywords %}privacy policy, quantvat, data ownership, google oauth{% endblock %}
 {% block extra_css %}
 <link rel="stylesheet" href="{{ url_for('static', filename='css/info_pages.css') }}">
 {% endblock %}
@@ -19,6 +19,7 @@
         </span>
         Privacy Policy
     </h1>
+    <p style="color: var(--text-dim); margin-top: -10px;">Last updated: October 2026</p>
 
     <!-- Introduction -->
     <div class="card">
@@ -36,25 +37,7 @@
         <p>
             QuantVAT operates on a user-centric data model. We do not store, aggregate, or retain your personal
             trading data on our servers. All journal records, images, and backups created through the application
-            are stored directly within your personal Google Drive using the <strong>drive.file</strong> scope.
-        </p>
-    </div>
-
-    <!-- Google OAuth Access -->
-    <div class="card">
-        <h2 class="section-title">Google OAuth Access</h2>
-        <p>
-            We use Google OAuth strictly to authenticate and write application-generated files to your Google
-            Drive folder. We do not access, view, or modify any other files in your Drive.
-        </p>
-    </div>
-
-    <!-- Compliance -->
-    <div class="card">
-        <h2 class="section-title">Compliance</h2>
-        <p>
-            Our use and transfer to any other app of information received from Google APIs will adhere to the
-            <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener noreferrer">Google API Services User Data Policy</a>.
+            are not stored on our servers.
         </p>
     </div>
 
@@ -63,8 +46,9 @@
         <h2 class="section-title">What We Collect</h2>
         <ol class="guide-list">
             <li><strong>Account Information:</strong> Basic profile details provided during registration (e.g. email address) to authenticate your account.</li>
-            <li><strong>API Keys You Provide:</strong> Third-party API keys (e.g. CoinMarketCap) you enter are used solely to fetch market data on your behalf.</li>
-            <li><strong>Application-Generated Files:</strong> Trading journal entries, images, and report files, which are written directly to your own Google Drive rather than our servers.</li>
+            <li><strong>API Keys You Provide:</strong> Third-party API keys (e.g. CoinMarketCap, Gemini) you enter are used solely to fetch market data or generate analysis on your behalf.</li>
+            <li><strong>Application-Generated Files:</strong> Trading journal entries, images, and report files are not stored on our servers.</li>
+            <li><strong>Google OAuth Tokens:</strong> OAuth tokens are stored in our secure Firebase backend (Firestore), scoped to your account, so the app can authenticate your session.</li>
             <li><strong>Usage Data:</strong> Minimal technical data (such as error logs) may be collected to maintain and improve the tool's reliability.</li>
         </ol>
     </div>
@@ -74,20 +58,67 @@
         <h2 class="section-title">How We Use Information</h2>
         <p>
             Information you provide is used only to operate core features of QuantVAT: authenticating your
-            session, performing spot and futures cross-analysis, generating your OISS score, and saving your
-            journal and reports to your own Google Drive. We do not sell, rent, or share your personal data
-            with third parties for advertising or marketing purposes.
+            session, performing spot and futures cross-analysis, generating your OISS score, and managing your
+            journal and reports. We do not sell, rent, or share your personal data with third parties for
+            advertising or marketing purposes.
         </p>
+    </div>
+
+    <!-- Data We Access and Why -->
+    <div class="card">
+        <h2 class="section-title">Google User Data: Access, Use & Transfer</h2>
+        <p>
+            <strong>What we access:</strong> Your Google account identity (email and profile) at sign-in.
+        </p>
+        <p>
+            <strong>How we use it:</strong> Exclusively to provide the user-facing features you invoke, including
+            managing your trading journal. We do not use Google user data for advertising, profiling, or any
+            purpose beyond providing these features.
+        </p>
+        <p>
+            <strong>What we share:</strong> Nothing. Google user data is not sold, traded, or transferred to any
+            third party. The only external processing is the optional Journal Auditor feature, which sends your
+            journal ledger (CSV) to Google's Gemini API using <em>your own</em> API key to produce a trading
+            analysis for you. This data is processed per request and is never used to train AI/ML models.
+        </p>
+        <p>
+            <strong>How we protect it:</strong> OAuth tokens are stored server-side in Google Cloud Firestore,
+            protected by Firebase Authentication and Google IAM access controls, and all data in transit is
+            encrypted with TLS.
+        </p>
+    </div>
+
+    <!-- Limited Use -->
+    <div class="card">
+        <h2 class="section-title">Google API Limited Use</h2>
+        <p>
+            QuantVAT's use and transfer of information received from Google APIs will adhere to the
+            <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener noreferrer">Google API Services User Data Policy</a>,
+            including the <strong>Limited Use</strong> requirements. In particular:
+        </p>
+        <ol class="guide-list">
+            <li>We do not use Google user data to develop, improve, or train AI/ML models.</li>
+            <li>We do not transfer Google user data to third parties that use such data to train AI/ML models.</li>
+            <li>We do not use or transfer Google user data for advertising, credit, or data-broker purposes.</li>
+        </ol>
     </div>
 
     <!-- Data Retention & Deletion -->
     <div class="card">
         <h2 class="section-title">Data Retention & Deletion</h2>
         <p>
-            Because your journal records, images, and backups live in your own Google Drive, you remain in
-            control of retention and deletion at all times. Revoking QuantVAT's access through your Google
-            Account settings, or deleting the relevant files from your Drive, removes QuantVAT's ability to
-            read or write that data.
+            You remain in control of retention and deletion at all times. Deleting journal entries through the
+            application removes that data. To delete your account and associated stored settings, contact us at
+            the address below.
+        </p>
+    </div>
+
+    <!-- Contact -->
+    <div class="card">
+        <h2 class="section-title">Contact</h2>
+        <p>
+            Questions about this policy or your data? Reach out via
+            <a href="https://x.com/heisbuba" target="_blank" rel="noopener noreferrer">@heisbuba on X</a>.
         </p>
     </div>
 
