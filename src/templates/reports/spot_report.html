@@ -6,16 +6,7 @@
     <title>Spot Analysis Report</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
     <style>
-        :root {
-            --bg-dark: #151a1e;
-            --bg-card: #1e252a;
-            --accent-green: #10b981;
-            --accent-blue: #3b82f6;
-            --text-main: #ffffff;
-            --text-dim: #848e9c;
-            --border: #2b3139;
-            --danger: #ef4444;
-        }
+        $tokens_css
         body { 
             font-family: 'Inter', sans-serif; 
             margin: 0; 
@@ -24,7 +15,7 @@
             -webkit-font-smoothing: antialiased;
         }
         .header { 
-            background: linear-gradient(180deg, rgba(16, 185, 129, 0.1) 0%, transparent 100%);
+            background: linear-gradient(180deg, rgba(var(--green-rgb), 0.1) 0%, transparent 100%);
             padding: 30px 15px; 
             text-align: center; 
             border-bottom: 1px solid var(--border);
@@ -55,7 +46,7 @@
         table { width: 100%; border-collapse: collapse; table-layout: fixed; min-width: 800px; }
 
         th { 
-            background: rgba(0, 0, 0, 0.2); 
+            background: rgba(var(--black-rgb), 0.2); 
             color: var(--text-dim); 
             padding: 12px 5px; 
             text-align: left; 
@@ -67,7 +58,7 @@
         }
         td { 
             padding: 0; 
-            border-bottom: 1px solid #2b3139; 
+            border-bottom: 1px solid var(--border); 
             height: 52px; 
             vertical-align: middle; 
             font-size: 0.85rem; 
@@ -75,7 +66,7 @@
         }
         tr:last-child td { border-bottom: none; }
 
-        tr.large-cap { background: rgba(16, 185, 129, 0.03); }
+        tr.large-cap { background: rgba(var(--green-rgb), 0.03); }
         tr.large-cap td:first-child { border-left: 3px solid var(--accent-green); }
 
         .ticker-btn {
@@ -88,11 +79,11 @@
             font-weight: 800; 
             box-sizing: border-box; 
             touch-action: manipulation;
-            -webkit-tap-highlight-color: rgba(16, 185, 129, 0.15);
+            -webkit-tap-highlight-color: rgba(var(--green-rgb), 0.15);
             transition: background 0.15s;
         }
         .ticker-btn:active { 
-            background: rgba(16, 185, 129, 0.1); 
+            background: rgba(var(--green-rgb), 0.1); 
         }
 
         @media (max-width: 480px) {
@@ -107,9 +98,9 @@
 
 
         .mono { font-family: 'JetBrains Mono', monospace; }
-        .vol-high { color: #ef4444; font-weight: bold; }
+        .vol-high { color: var(--accent-red); font-weight: bold; }
         .pcp-pos { color: var(--accent-green); font-weight: bold; }
-        .pcp-neg { color: #ef4444; font-weight: bold; }
+        .pcp-neg { color: var(--accent-red); font-weight: bold; }
         .pcp-flat { color: var(--text-dim); }
 
         .nav-box { text-align: center; margin: 30px 0; }
@@ -125,19 +116,19 @@
             font-weight: 800;
             font-size: 0.85rem;
             touch-action: manipulation;
-            -webkit-tap-highlight-color: rgba(255,255,255,0.1);
+            -webkit-tap-highlight-color: rgba(var(--white-rgb), 0.1);
             transition: all 0.15s;
         }
         .back-btn:active {
-            background: rgba(255,255,255,0.08);
-            border-color: #fff;
-            color: #fff;
+            background: rgba(var(--white-rgb), 0.08);
+            border-color: var(--text-main);
+            color: var(--text-main);
         }
         @media (hover: hover) {
             .back-btn:hover {
-                border-color: #fff;
-                color: #fff;
-                background: rgba(255,255,255,0.05);
+                border-color: var(--text-main);
+                color: var(--text-main);
+                background: rgba(var(--white-rgb), 0.05);
             }
         }
 
