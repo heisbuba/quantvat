@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Watchlist - QuantVAT{% endblock %}
+{% block description %}Your starred tokens with live volume ratio, price change, notes and setup tags.{% endblock %}
+{% block extra_css %}
+<meta name="htmx-config" content='{"allowEval": false, "allowScriptTags": false}'>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/screener.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/watchlist.css') }}">
+{% endblock %}
+{% block content %}
+<div class="container screener">
+    <div class="screener-head">
+        <h1>Watchlist</h1>
+        <p>Your starred tokens, with notes and setup tags.</p>
+    </div>
+    <div id="scan-results" aria-live="polite">
+        {% include "screener/_watchlist_results.html" %}
+    </div>
+</div>
+{% include "screener/_sheet.html" %}
+<script>window.QV = { mode: "watchlist", csrf: "{{ csrf_token() }}", urls: { watchlist: "{{ url_for('tasks.toggle_watchlist') }}", login: "{{ url_for('auth.login') }}", notes: "{{ url_for('screener_data.save_note') }}", setups: "{{ url_for('screener_data.save_setup') }}", fragment: "{{ url_for('screener.watchlist_fragment') }}", deepDiver: "{{ url_for('deep_diver.deep_diver') }}" } };</script>
+<script src="{{ url_for('static', filename='js/htmx.min.js') }}" defer></script>
+<script src="{{ url_for('static', filename='js/screener.js') }}" defer></script>
+{% endblock %}

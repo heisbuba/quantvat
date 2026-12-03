@@ -1,0 +1,61 @@
+{% macro field(label, name, value, placeholder, kind="number", tone="") -%}
+<label class="f-field">
+    <span class="f-label">{{ label }}</span>
+    <input type="{{ kind }}" name="{{ name }}" value="{{ value }}" placeholder="{{ placeholder }}"
+           {% if kind == "number" %}step="any" inputmode="decimal"{% else %}autocomplete="off"{% endif %}
+           class="f-input {{ tone }}">
+</label>
+{%- endmacro %}
+<form id="filterForm" action="{{ url_for('screener.page') }}" method="GET"
+      hx-get="{{ url_for('screener.fragment') }}" hx-target="#scan-results">
+    <div class="f-grid">
+        {{ field("Min 24h %", "min_24h", filters.min_24h, "0.0", tone="tone-pos") }}
+        {{ field("Min 7d %", "min_7d", filters.min_7d, "0.0", tone="tone-pos") }}
+        {{ field("Min 30d %", "min_30d", filters.min_30d, "0.0", tone="tone-neg") }}
+        {{ field("Min 1y %", "min_1y", filters.min_1y, "0.0", tone="tone-neg") }}
+
+        {{ field("Max 24h %", "max_24h", filters.max_24h, "no cap") }}
+        {{ field("Max 7d %", "max_7d", filters.max_7d, "no cap") }}
+        {{ field("Max 30d %", "max_30d", filters.max_30d, "no cap") }}
+        {{ field("Max 1y %", "max_1y", filters.max_1y, "no cap") }}
+
+        {{ field("Min MC", "min_mcap", filters.min_mcap, "e.g. 5m", kind="text") }}
+        {{ field("Max MC", "max_mcap", filters.max_mcap, "e.g. 1b", kind="text") }}
+        {{ field("Min VTMR", "min_vtmr", filters.min_vtmr, "0.0") }}
+        {{ field("Max VTMR", "max_vtmr", filters.max_vtmr, "no cap") }}
+
+        {{ field("Min Vol", "min_volume", filters.min_volume, "e.g. 100k", kind="text") }}
+        {{ field("Max Vol", "max_volume", filters.max_volume, "e.g. 50m", kind="text") }}
+
+        {% if setup_tags or setup_filter %}
+        <label class="f-field wide-sm">
+            <span class="f-label">Tags</span>
+            <select name="setup" class="f-input">
+                <option value="" {% if not setup_filter %}selected{% endif %}>Any</option>
+                <option value="__untagged__" {% if setup_filter == '__untagged__' %}selected{% endif %}>Untagged</option>
+                {% for tag in setup_tags %}
+                <option value="{{ tag }}" {% if setup_filter == tag %}selected{% endif %}>{{ tag }}</option>
+                {% endfor %}
+                {% if setup_filter and setup_filter != '__untagged__' and setup_filter not in setup_tags %}
+                <option value="{{ setup_filter }}" selected>{{ setup_filter }}</option>
+                {% endif %}
+            </select>
+        </label>
+        {% endif %}
+
+        <label class="f-check">
+            <input type="checkbox" name="include_no_1y" value="1" {% if include_no_1y %}checked{% endif %}>
+            <span>Include no 1y history
+                <small>Uncheck for 1y+ age</small></span>
+        </label>
+    </div>
+    <p class="f-note">Asset classes are excluded in <a href="{{ url_for('main.settings') }}">Settings</a>.
+        <button type="button" class="link-btn" hx-post="{{ url_for('screener_data.defaults_save') }}"
+                hx-target="#defaults-msg">Save these as my defaults</button>
+        <span id="defaults-msg"></span></p>
+    <div class="f-actions">
+        <a class="btn btn-red" href="{{ url_for('screener.reset') }}"
+           hx-get="{{ url_for('screener.reset') }}" hx-target="#scan-results">Reset</a>
+        <button type="submit" class="btn btn-green">Apply filters</button>
+    </div>
+</form>

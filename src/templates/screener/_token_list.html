@@ -1,0 +1,63 @@
+{# Cards (mobile) and table (desktop) plus pager. Shared by the screener and the watchlist.
+   Context: tokens, sort_col, sort_dir, page, total_pages, filtered; optional show_added,
+   page_endpoint, fragment_endpoint (see _macros.html). #}
+{% from "screener/_macros.html" import star, note_btn, asset, sort_link, pager with context %}
+<div class="sc-cards show-sm">
+    {% for t in tokens %}
+    <article class="sc-card" data-coin="{{ t.id }}">
+        <div class="sc-card-top">
+            {{ asset(t) }}
+            <div class="sc-card-right">
+                {{ star(t) }}{{ note_btn(t) }}
+                <span class="mono bold tone-{{ t.tone_24h }}">{{ t.fmt_24h }}</span>
+            </div>
+        </div>
+        <dl class="sc-grid">
+            <div><dt>Price</dt><dd class="mono">{{ t.fmt_price }}</dd></div>
+            <div><dt>Mcap</dt><dd class="mono">{{ t.fmt_mcap }}</dd></div>
+            <div><dt>24h Vol</dt><dd class="mono dim">{{ t.fmt_volume }}</dd></div>
+            <div><dt>VTMR</dt><dd class="mono bold vtmr-{{ t.vtmr_tone }}">{{ t.vtmr_display }}</dd></div>
+        </dl>
+        <dl class="sc-grid three">
+            <div><dt>7d</dt><dd class="mono tone-{{ t.tone_7d }}">{{ t.fmt_7d }}</dd></div>
+            <div><dt>30d</dt><dd class="mono tone-{{ t.tone_30d }}">{{ t.fmt_30d }}</dd></div>
+            <div><dt>1y</dt><dd class="mono tone-{{ t.tone_1y }}">{{ t.fmt_1y }}</dd></div>
+        </dl>
+    </article>
+    {% endfor %}
+</div>
+
+<div class="sc-table-wrap hide-sm">
+    <table class="sc-table">
+        <thead>
+            <tr>
+                <th scope="col" class="left">Asset</th>
+                <th scope="col" class="star-col"><span class="sr-only">Watchlist</span></th>
+                {% for col, label in [('price','Price'),('mcap','Mcap'),('volume','Volume'),('vtmr','VTMR'),('p24h','24h %'),('p7d','7d %'),('p30d','30d %'),('p1y','1y %')] %}
+                <th scope="col" aria-sort="{{ ('descending' if sort_dir == 'desc' else 'ascending') if sort_col == col else 'none' }}">{{ sort_link(col, label) }}</th>
+                {% endfor %}
+                {% if show_added %}
+                <th scope="col" aria-sort="{{ ('descending' if sort_dir == 'desc' else 'ascending') if sort_col == 'added' else 'none' }}">{{ sort_link('added', 'Added') }}</th>
+                {% endif %}
+            </tr>
+        </thead>
+        <tbody>
+            {% for t in tokens %}
+            <tr data-coin="{{ t.id }}">
+                <td class="left">{{ asset(t) }}</td>
+                <td class="star-col">{{ star(t) }}{{ note_btn(t) }}</td>
+                <td class="mono bold">{{ t.fmt_price }}</td>
+                <td class="mono dim">{{ t.fmt_mcap }}</td>
+                <td class="mono dim">{{ t.fmt_volume }}</td>
+                <td class="mono bold vtmr-{{ t.vtmr_tone }}">{{ t.vtmr_display }}</td>
+                <td class="mono bold tone-{{ t.tone_24h }}">{{ t.fmt_24h }}</td>
+                <td class="mono tone-{{ t.tone_7d }}">{{ t.fmt_7d }}</td>
+                <td class="mono tone-{{ t.tone_30d }}">{{ t.fmt_30d }}</td>
+                <td class="mono bold tone-{{ t.tone_1y }}">{{ t.fmt_1y }}</td>
+                {% if show_added %}<td class="mono dim">{{ t.fmt_added }}</td>{% endif %}
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{{ pager(page, total_pages, filtered) }}

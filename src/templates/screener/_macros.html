@@ -1,0 +1,66 @@
+{% macro star(t) -%}
+<button type="button" class="star-btn"
+        data-coin-id="{{ t.id }}" data-symbol="{{ t.symbol|upper }}" data-name="{{ t.name }}"
+        data-price="{{ t.fmt_price }}" data-vtmr="{{ t.vtmr_display }}" data-mcap="{{ t.fmt_mcap }}"
+        data-chg24h="{{ t.fmt_24h }}" data-chg7d="{{ t.fmt_7d }}" data-chg30d="{{ t.fmt_30d }}" data-chg1y="{{ t.fmt_1y }}"
+        aria-pressed="{{ 'true' if t.starred else 'false' }}"
+        aria-label="Toggle {{ t.symbol|upper }} in watchlist"
+        title="{{ 'Remove from watchlist' if t.starred else 'Add to watchlist' }}">
+    <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/>
+    </svg>
+</button>
+{%- endmacro %}
+
+{% macro note_btn(t) -%}
+<button type="button" class="note-btn" data-open-sheet="{{ t.id }}" data-edit="note"
+        data-has-note="{{ 'true' if t.has_note else 'false' }}"
+        aria-label="{{ 'Edit' if t.has_note else 'Add' }} note for {{ t.symbol|upper }}"
+        title="{{ 'Edit note' if t.has_note else 'Add note' }}">
+    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/>
+    </svg>
+</button>
+{%- endmacro %}
+
+{% macro asset(t) -%}
+<button type="button" class="asset" data-open-sheet="{{ t.id }}" aria-label="Details for {{ t.symbol|upper }}">
+    {% if t.image %}<img src="{{ t.image }}" alt="" width="22" height="22" loading="lazy" referrerpolicy="no-referrer">{% endif %}
+    <span class="asset-text">
+        <span class="asset-line">
+            <strong class="asset-symbol">{{ t.symbol|upper }}</strong>
+            {% for tag in t.tags %}<span class="chip">{{ tag }}</span>{% endfor %}
+            {% if t.stale %}<span class="chip stale" title="Not in the latest market data. Showing the values saved when you starred it.">stale</span>{% endif %}
+            {% if t.has_note %}<span class="note-dot" title="Has a note"></span>{% endif %}
+        </span>
+        <span class="asset-name">{{ t.name }}</span>
+    </span>
+</button>
+{%- endmacro %}
+
+{% macro sort_link(col, label) -%}
+{% set next_dir = 'asc' if (sort_col == col and sort_dir == 'desc') else 'desc' %}
+{% set page_ep = page_endpoint|default('screener.page') %}
+{% set frag_ep = fragment_endpoint|default('screener.fragment') %}
+<a class="sort-link {% if sort_col == col %}active{% endif %}"
+   href="{{ url_for(page_ep, sort=col, dir=next_dir) }}"
+   hx-get="{{ url_for(frag_ep, sort=col, dir=next_dir) }}" hx-target="#scan-results">
+    {{ label }}<span class="sort-arrow" aria-hidden="true">{% if sort_col == col %}{{ '↓' if sort_dir == 'desc' else '↑' }}{% endif %}</span>
+</a>
+{%- endmacro %}
+
+{% macro pager(page, total_pages, filtered) -%}
+{% set page_ep = page_endpoint|default('screener.page') %}
+{% set frag_ep = fragment_endpoint|default('screener.fragment') %}
+{% if total_pages > 1 %}
+<nav class="pager" aria-label="Pagination">
+    <a class="pill-btn {% if page <= 1 %}disabled{% endif %}" {% if page <= 1 %}aria-disabled="true" tabindex="-1"{% endif %}
+       href="{{ url_for(page_ep, page=page - 1) }}"
+       hx-get="{{ url_for(frag_ep, page=page - 1) }}" hx-target="#scan-results">← Prev</a>
+    <span class="pager-info">Page {{ page }} / {{ total_pages }} · {{ filtered }} matched</span>
+    <a class="pill-btn {% if page >= total_pages %}disabled{% endif %}" {% if page >= total_pages %}aria-disabled="true" tabindex="-1"{% endif %}
+       href="{{ url_for(page_ep, page=page + 1) }}"
+       hx-get="{{ url_for(frag_ep, page=page + 1) }}" hx-target="#scan-results">Next →</a>
+</nav>
+{% endif %}
+{%- endmacro %}

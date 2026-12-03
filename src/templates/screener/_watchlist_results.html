@@ -1,0 +1,66 @@
+{% from "screener/_macros.html" import sort_link with context %}
+<div id="sc-data" hidden data-page="{{ page }}" data-sheet='{{ sheet|tojson }}' data-tags='{{ setup_tags|tojson }}'></div>
+{% if store_error %}
+<div class="sc-banner warn" role="status">Notes and tags are unavailable right now. Changes will not be saved.</div>
+{% endif %}
+{% if data_error %}
+<div class="sc-banner warn" role="alert">Live prices could not be refreshed ({{ data_error }}). Showing the latest values we have.</div>
+{% elif stale_count %}
+<div class="sc-banner warn" role="status">{{ stale_count }} token{{ '' if stale_count == 1 else 's' }} not returned by CoinGecko. Showing the values saved when you starred {{ 'it' if stale_count == 1 else 'them' }}.</div>
+{% endif %}
+
+<div class="sc-bar">
+    <div class="sc-counts">
+        <span><span class="lbl">Tracked</span> <b class="mono">{{ total }}</b></span>
+        {% if setup_filter %}
+        <span class="sep">|</span>
+        <span><span class="lbl">Matched</span> <b class="mono {{ 'tone-pos' if filtered > 0 else 'tone-neg' }}">{{ filtered }}</b></span>
+        {% endif %}
+        {% if fetched_at %}
+        <span class="sep hide-sm">|</span>
+        <span class="hide-sm"><span class="lbl">Updated</span> <time class="mono" data-ts="{{ fetched_at|int }}"></time></span>
+        {% endif %}
+    </div>
+    <div class="sc-actions">
+        {% if setup_tags or setup_filter %}
+        <select name="setup" class="sc-select" aria-label="Filter by setup tag"
+                hx-get="{{ url_for('screener.watchlist_fragment') }}" hx-trigger="change" hx-target="#scan-results">
+            <option value="">All tags</option>
+            <option value="__untagged__" {% if setup_filter == '__untagged__' %}selected{% endif %}>Untagged</option>
+            {% for tag in setup_tags %}
+            <option value="{{ tag }}" {% if tag == setup_filter %}selected{% endif %}>{{ tag }}</option>
+            {% endfor %}
+        </select>
+        {% endif %}
+        <a class="pill-btn icon" href="{{ url_for('screener.watchlist_refresh') }}" title="Refresh market data" aria-label="Refresh market data"
+           hx-get="{{ url_for('screener.watchlist_refresh') }}" hx-target="#scan-results">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" />
+  <path d="M21 3v5h-5" />
+  <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" />
+  <path d="M8 16H3v5" />
+</svg>
+        </a>
+    </div>
+</div>
+
+<div class="sort-pills show-sm" role="group" aria-label="Sort by">
+    {% for col, label in [('added','Added'),('vtmr','VTMR'),('p24h','24h'),('p7d','7d'),('p30d','30d'),('p1y','1y'),('mcap','Mcap'),('price','Price'),('volume','Vol')] %}
+    {{ sort_link(col, label) }}
+    {% endfor %}
+</div>
+
+{% if tokens %}
+{% include "screener/_token_list.html" %}
+{% else %}
+<div class="sc-empty">
+    {% if setup_filter and total %}
+    <p>No watchlist tokens match this tag.</p>
+    <a class="pill-btn" href="{{ url_for('screener.watchlist_page', setup='') }}"
+       hx-get="{{ url_for('screener.watchlist_fragment', setup='') }}" hx-target="#scan-results">Show all tags</a>
+    {% else %}
+    <p>Your watchlist is empty. Tap the star on any token in the screener to track it here.</p>
+    <a class="pill-btn" href="{{ url_for('screener.page') }}">Open screener</a>
+    {% endif %}
+</div>
+{% endif %}

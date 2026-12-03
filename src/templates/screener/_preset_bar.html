@@ -1,0 +1,24 @@
+<div class="preset-box">
+    <span class="f-label">Presets</span>
+    {% if presets %}
+    <form class="preset-row" hx-post="{{ url_for('screener_data.preset_apply') }}" hx-target="#scan-results">
+        <select name="preset_id" class="f-input" aria-label="Saved presets">
+            {% for p in presets %}
+            <option value="{{ p.id }}" {% if p.id == preset_id %}selected{% endif %}>{{ p.name }}</option>
+            {% endfor %}
+        </select>
+        <button type="submit" class="pill-btn strong">Apply</button>
+        <button type="button" class="pill-btn danger" aria-label="Delete selected preset" title="Delete selected preset"
+                hx-post="{{ url_for('screener_data.preset_delete') }}" hx-include="closest form"
+                hx-target="#preset-bar" hx-confirm="Delete this preset?">Delete</button>
+    </form>
+    {% endif %}
+    <div class="preset-row">
+        <input type="text" id="presetNameInput" name="name" maxlength="40" class="f-input" autocomplete="off"
+               placeholder="Save these filters as…" aria-label="Preset name">
+        <button type="button" class="pill-btn strong"
+                hx-post="{{ url_for('screener_data.preset_save') }}" hx-include="#filterForm,#presetNameInput"
+                hx-target="#preset-bar">Save</button>
+    </div>
+    {% if preset_msg %}<p class="preset-msg"><span class="f-msg {{ preset_msg_tone }}" role="status">{{ preset_msg }}</span></p>{% endif %}
+</div>

@@ -1,1 +1,23 @@
-
+{% extends "base.html" %}
+{% block title %}Screener - QuantVAT{% endblock %}
+{% block description %}Screen the top CoinGecko tokens by volume-to-market-cap ratio, price change and size.{% endblock %}
+{% block extra_css %}
+<meta name="htmx-config" content='{"allowEval": false, "allowScriptTags": false}'>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/screener.css') }}">
+{% endblock %}
+{% block content %}
+<div class="container screener">
+    <div class="screener-head">
+        <h1>Screener</h1>
+        <p>Top {{ pages * 250 }} tokens by market cap, filtered by volume ratio and price change.</p>
+    </div>
+    <div id="scan-results" aria-live="polite">
+        {% include "screener/_results.html" %}
+    </div>
+</div>
+{% include "screener/_filter_modal.html" %}
+{% include "screener/_sheet.html" %}
+<script>window.QV = { csrf: "{{ csrf_token() }}", urls: { watchlist: "{{ url_for('tasks.toggle_watchlist') }}", login: "{{ url_for('auth.login') }}", notes: "{{ url_for('screener_data.save_note') }}", setups: "{{ url_for('screener_data.save_setup') }}", fragment: "{{ url_for('screener.fragment') }}", deepDiver: "{{ url_for('deep_diver.deep_diver') }}" } };</script>
+<script src="{{ url_for('static', filename='js/htmx.min.js') }}" defer></script>
+<script src="{{ url_for('static', filename='js/screener.js') }}" defer></script>
+{% endblock %}
