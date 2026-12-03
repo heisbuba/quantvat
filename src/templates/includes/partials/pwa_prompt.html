@@ -43,29 +43,29 @@
                 }
                 .pwa-sticky-bar.visible { transform: translateX(-50%) translateY(0); opacity: 1; pointer-events: auto; }
                 .pwa-bar-content {
-                    background: rgba(30, 37, 42, 0.85); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+                    background: rgba(var(--bg-card-rgb), 0.85); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
                     border: 1px solid var(--border); border-radius: 24px;
                     padding: 10px 16px; display: flex; align-items: center;
-                    justify-content: space-between; box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
+                    justify-content: space-between; box-shadow: 0 12px 40px rgba(var(--black-rgb), 0.6);
                 }
                 .pwa-bar-info { display: flex; align-items: center; gap: 12px; }
                 .pwa-bar-icon { 
                     width: 42px; height: 42px; background: var(--accent-green); 
                     border-radius: 12px; display: flex; align-items: center; 
                     justify-content: center; font-size: 1.3rem;
-                    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.2);
+                    box-shadow: 0 4px 12px rgba(var(--green-rgb), 0.2);
                 }
-                .pwa-bar-text strong { color: var(--text-white); font-size: 0.9rem; display: block; line-height: 1.2; }
-                .pwa-bar-text span { color: var(--text-gray); font-size: 0.75rem; }
+                .pwa-bar-text strong { color: var(--text-main); font-size: 0.9rem; display: block; line-height: 1.2; }
+                .pwa-bar-text span { color: var(--text-dim); font-size: 0.75rem; }
                 .btn-pwa-add {
-                    background: var(--accent-green); color: #000; border: none;
+                    background: var(--accent-green); color: var(--text-on-accent); border: none;
                     padding: 8px 18px; border-radius: 14px; font-weight: 800;
                     font-size: 0.75rem; text-transform: uppercase; cursor: pointer;
                     transition: transform 0.2s;
                 }
                 .btn-pwa-add:active { transform: scale(0.95); }
                 .btn-pwa-close {
-                    background: transparent; color: var(--text-gray);
+                    background: transparent; color: var(--text-dim);
                     border: none; font-size: 1.5rem; cursor: pointer;
                     line-height: 1; padding: 0 4px;
                 }
@@ -78,15 +78,15 @@
             pwaWrapper.innerHTML = `
                 <div class="pwa-bar-content">
                     <div class="pwa-bar-info">
-                        <span class="pwa-bar-icon"><svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <rect width="512" height="512" rx="120" fill="#151a1e"/>
+                        <span class="pwa-bar-icon"><svg class="force-dark" width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="512" height="512" rx="120" fill="var(--bg-dark)"/>
   
-  <path d="M380 380L430 430" stroke="#ffffff" stroke-width="32" stroke-linecap="round"/>
-  <circle cx="256" cy="256" r="160" stroke="#ffffff" stroke-width="32"/>
+  <path d="M380 380L430 430" stroke="var(--text-main)" stroke-width="32" stroke-linecap="round"/>
+  <circle cx="256" cy="256" r="160" stroke="var(--text-main)" stroke-width="32"/>
   
-  <rect x="190" y="270" width="30" height="60" rx="4" fill="#10b981"/>
-  <rect x="241" y="230" width="30" height="100" rx="4" fill="#10b981"/>
-  <rect x="292" y="190" width="30" height="140" rx="4" fill="#10b981"/>
+  <rect x="190" y="270" width="30" height="60" rx="4" fill="var(--accent-green)"/>
+  <rect x="241" y="230" width="30" height="100" rx="4" fill="var(--accent-green)"/>
+  <rect x="292" y="190" width="30" height="140" rx="4" fill="var(--accent-green)"/>
 </svg></span>
                         <div class="pwa-bar-text">
                             <strong>QuantVAT App</strong>

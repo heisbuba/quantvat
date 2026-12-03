@@ -1,0 +1,8 @@
+{% with messages = get_flashed_messages(with_categories=true) %}
+    {% for category, message in messages %}
+        {% set tone = 'market-up' if category == 'success' else 'market-down' %}
+        <div style="padding:15px; margin-bottom:20px; border-radius:8px; font-weight:bold; background:rgba(var(--{{ tone }}-rgb), 0.15); color:var(--{{ tone }}); border:1px solid var(--{{ tone }});">
+            {{ message }}
+        </div>
+    {% endfor %}
+{% endwith %}
